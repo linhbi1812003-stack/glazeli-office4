@@ -1,5 +1,5 @@
-import { createOffice } from './office.js?v=311';
-import { renderPortrait } from './characters.js?v=281';
+import { createOffice } from './office.js?v=312';
+import { renderPortrait } from './characters.js?v=282';
 
 const DEFAULT_AGENTS = [
   { id: 'glia', name: 'Nga bún', role: 'AI Manager · Điều phối công ty', desc: 'Tiếp nhận yêu cầu từ Founder, phân tích mục tiêu, chia nhỏ công việc và tổng hợp kết quả từ các chuyên viên.', accent: '#f1dce4', emoji: '✦' },
@@ -763,17 +763,30 @@ try {
 } catch {}
 
 /* ------------------------------------------------------------------ Interactive reactions & quick task inside Agent Profile Modal */
-$('mWaveBtn')?.addEventListener('click', () => {
+function triggerTwoWayInteract(actorLine, targetLine) {
   if (!selected) return;
-  const msg = currentPlayer ? `${currentPlayer.display_name}: Chào cậu nha~ 👋` : 'Xin chào mọi người~ 👋';
-  office.applyRemoteSay?.(selected, msg);
-  if (officeWs?.readyState === 1) officeWs.send(JSON.stringify({ type: 'say', agent_id: selected, text: msg }));
+  const targetId = selected;
+  const actorId = currentPlayer?.agent_id || null;
+  closeAgent();
+  office.interactWith?.(actorId, targetId, actorLine, targetLine);
+  if (officeWs?.readyState === 1) {
+    if (actorId && actorId !== targetId) {
+      officeWs.send(JSON.stringify({ type: 'say', agent_id: actorId, text: actorLine }));
+      setTimeout(() => officeWs?.readyState === 1 && officeWs.send(JSON.stringify({ type: 'say', agent_id: targetId, text: targetLine })), 650);
+    } else {
+      officeWs.send(JSON.stringify({ type: 'say', agent_id: targetId, text: targetLine }));
+    }
+  }
+}
+$('mWaveBtn')?.addEventListener('click', () => {
+  const tName = agentName(selected);
+  const aName = currentPlayer?.display_name || 'Bạn';
+  triggerTwoWayInteract(`Chào ${tName} nha~ 👋`, currentPlayer && currentPlayer.agent_id !== selected ? `Chào ${aName} nha! 👋` : 'Xin chào mọi người~ 👋');
 });
 $('mCheerBtn')?.addEventListener('click', () => {
-  if (!selected) return;
-  const msg = 'Cảm ơn nè, cố lên cùng Glazeli nhé! ✨';
-  office.applyRemoteSay?.(selected, msg);
-  if (officeWs?.readyState === 1) officeWs.send(JSON.stringify({ type: 'say', agent_id: selected, text: msg }));
+  const tName = agentName(selected);
+  const aName = currentPlayer?.display_name || 'Bạn';
+  triggerTwoWayInteract(`${tName} giỏi quá đi! ✨`, currentPlayer && currentPlayer.agent_id !== selected ? `Cảm ơn ${aName} nhiều nè~ ✨` : 'Cảm ơn nè, cố lên cùng Glazeli nhé! ✨');
 });
 $('mTaskSend')?.addEventListener('click', async () => {
   if (!selected) return;

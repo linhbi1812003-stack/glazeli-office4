@@ -866,7 +866,39 @@ export function createOffice(host, { onPick, onAction }) {
       agentMeta[id].nextMoveAt = clock.getElapsedTime() + 20;
     },
     applyRemoteSay(id, text) {
-      if (rigs[id] && text) rigs[id].say(String(text).slice(0, 90), 4.0);
+      if (rigs[id] && text) {
+        rigs[id].face?.set('happy');
+        rigs[id].say(String(text).slice(0, 90), 4.0);
+      }
+    },
+    interactWith(actorId, targetId, actorLine, targetLine) {
+      const tr = rigs[targetId], tm = agentMeta[targetId];
+      if (!tr || !tm) return;
+      if (actorId && actorId !== targetId && rigs[actorId] && agentMeta[actorId]) {
+        const ar = rigs[actorId], am = agentMeta[actorId];
+        const tx = tr.root.position.x, tz = tr.root.position.z;
+        const ax = ar.root.position.x;
+        const sideX = tx >= ax ? -0.92 : 0.92;
+        const destX = Math.max(-7.8, Math.min(7.8, tx + sideX));
+        const destZ = Math.max(-6.6, Math.min(6.6, tz + 0.08));
+        const actorRot = Math.atan2(tx - destX, tz - destZ);
+        const targetRot = Math.atan2(destX - tx, destZ - tz);
+        am.target = { x: destX, z: destZ, rotY: actorRot, pose: 'stand', sitY: 0 };
+        am.mode = 'manual';
+        am.nextMoveAt = clock.getElapsedTime() + 14;
+        tm.target = { ...tm.target, rotY: targetRot };
+        tm.nextMoveAt = clock.getElapsedTime() + 10;
+        ar.face?.set('happy');
+        ar.say(actorLine, 4.2);
+        onLocalMove?.(actorId, destX, destZ, actorRot, 'stand');
+        setTimeout(() => {
+          tr.face?.set('happy');
+          tr.say(targetLine, 4.2);
+        }, 650);
+      } else {
+        tr.face?.set('happy');
+        tr.say(targetLine, 4.2);
+      }
     },
     setApprovals(n, blocked = 0) {
       const prev = inboxState.n;
