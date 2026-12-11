@@ -1,0 +1,20 @@
+GLAZELI VIRTUAL COMPANY — PHASE 2.3
+
+1. Extract this ZIP into a NEW folder.
+2. Open CMD inside the inner glazeli_virtual_company folder (the one containing requirements.txt).
+3. Run:
+   py -m venv .venv
+   .venv\Scripts\activate
+   python -m pip install -r requirements.txt
+   python -m uvicorn app.main:app --reload
+4. Open http://127.0.0.1:8000 and press Ctrl+F5.
+
+Task Board is below Founder Desk. Expand a task card to view assigned agents and statuses.
+To create separate Task IDs in one submission, use one line per request with an agent prefix
+(MIRA:, LUMI:, KAI:, PIP:, NOVA:) or a numbered list (1., 2.).
+A single coordinated request may still be handled by multiple agents in one Task ID.
+Demo Mode is enabled by default and does not call OpenAI or use API credits.
+Keep .env and API keys private.
+
+Phase 2.2: bấm 'Task gợi ý' ở Founder Desk để có sẵn 24 mẫu việc. Có thể chạy bằng run.bat (Windows).
+Chi tiết lỗi đã sửa: docs/AUDIT_VI.md
