@@ -1,0 +1,138 @@
+{
+  "library_name": "Glazeli Content Library",
+  "version": "1.0",
+  "content_types": [
+    {
+      "id": "new_drop_announcement",
+      "name": "New Drop Announcement",
+      "purpose": "Thông báo batch hàng mới, dẫn người xem tới album và lịch đăng chi tiết từng mẫu.",
+      "structure": [
+        "Hook ngắn",
+        "Thông báo đợt hàng/album",
+        "Thời điểm cập nhật chi tiết nếu đã xác nhận",
+        "CTA xem album hoặc nhắn tin"
+      ],
+      "notes": "Tránh lặp toàn bộ thông tin sản phẩm sẽ đăng ở bài riêng."
+    },
+    {
+      "id": "product_listing",
+      "name": "Product Listing",
+      "purpose": "Giới thiệu và bán một sản phẩm cụ thể.",
+      "required_fields": [
+        "Tên sản phẩm",
+        "Số lượng/thành phần nếu là set",
+        "Dung tích/kích thước nếu có",
+        "Tình trạng",
+        "Giá",
+        "Ghi chú lỗi nhỏ nếu có"
+      ],
+      "structure": [
+        "Tên sản phẩm/hook",
+        "Thông tin thực tế",
+        "Tình trạng và lưu ý",
+        "Giá",
+        "CTA inbox/comment"
+      ],
+      "notes": "Chỉ dùng trường dữ liệu đã được xác nhận; không tự điền trường còn thiếu."
+    },
+    {
+      "id": "promotion",
+      "name": "Promotional Campaign",
+      "purpose": "Truyền thông chương trình ưu đãi theo thời gian.",
+      "structure": [
+        "Headline playful",
+        "Mức giá/ưu đãi đã duyệt",
+        "Thời gian áp dụng",
+        "Điều kiện nếu có",
+        "CTA"
+      ],
+      "notes": "Không tái sử dụng giá hoặc thời gian từ chiến dịch cũ cho chiến dịch mới."
+    },
+    {
+      "id": "seasonal_collection",
+      "name": "Seasonal Collection",
+      "purpose": "Gom sản phẩm theo mùa hoặc dịp đặc biệt.",
+      "structure": [
+        "Chủ đề mùa/dịp",
+        "Điểm nổi bật của bộ sưu tập",
+        "Một số mẫu tiêu biểu",
+        "CTA xem album"
+      ],
+      "notes": "Không khẳng định sản phẩm còn hàng nếu chưa kiểm tra tồn kho."
+    },
+    {
+      "id": "sales_follow_up",
+      "name": "Sales Follow-up",
+      "purpose": "Nhắc lại sản phẩm, giải đáp thắc mắc và hỗ trợ khách ra quyết định.",
+      "structure": [
+        "Nhắc sản phẩm/lợi ích",
+        "Thông tin còn thiếu hoặc câu hỏi thường gặp",
+        "CTA xin ảnh/chi tiết hoặc đặt hàng"
+      ],
+      "notes": "Giọng tự nhiên, không tạo khan hiếm giả."
+    },
+    {
+      "id": "light_engagement",
+      "name": "Light Engagement",
+      "purpose": "Tăng tương tác bằng ảnh tĩnh khi chưa có nguồn lực làm video.",
+      "formats": [
+        "Carousel chọn mẫu",
+        "Poll ảnh",
+        "Gợi ý decor/gifting",
+        "Ảnh cận chi tiết",
+        "Bộ sưu tập theo màu/chủ đề"
+      ],
+      "notes": "Tận dụng ảnh sản phẩm đã có; không ép sản xuất video."
+    }
+  ],
+  "historical_examples": [
+    {
+      "id": "mrs_potts_chip_listing",
+      "type": "product_listing",
+      "facts": {
+        "product": "Mrs. Potts & Chip tea set",
+        "components": "1 ấm trà + 2 cốc",
+        "teapot_capacity_ml": 1250,
+        "cup_capacity_ml_each": 250,
+        "condition": "Đẹp",
+        "price_vnd": 500000
+      },
+      "status": "Historical example only; do not treat as current stock or price."
+    },
+    {
+      "id": "christmas_drop_02",
+      "type": "seasonal_collection",
+      "facts": {
+        "collection": "Christmas Collection Drop 02",
+        "sales_note": "Một số sản phẩm hàng dư xuất khẩu có thể có lỗi nhỏ; cần mô tả rõ.",
+        "availability_note": "Limited stock was used in that specific post."
+      },
+      "status": "Historical example only; do not reuse its availability claims."
+    },
+    {
+      "id": "new_drop_teaser",
+      "type": "new_drop_announcement",
+      "facts": {
+        "approach": "Thông báo batch trước, sau đó cập nhật album và thông tin chi tiết từng mẫu."
+      },
+      "status": "Reusable workflow pattern, not a current campaign schedule."
+    },
+    {
+      "id": "past_price_promotion",
+      "type": "promotion",
+      "facts": {
+        "historical_price_tiers_vnd": [
+          100000,
+          120000,
+          150000
+        ],
+        "historical_period": "22/02–28/02"
+      },
+      "status": "Historical campaign only; never reuse as current offer."
+    }
+  ],
+  "approval": {
+    "owner": "Founder/CEO",
+    "rule": "All captions, product claims, prices and campaign details require Founder review before publishing."
+  }
+}

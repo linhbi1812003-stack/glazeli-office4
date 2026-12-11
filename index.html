@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glazeli Virtual Company · v2.2</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three.module.min.js"}}</script>
+</head><body><div class="app">
+<header class="top"><div><div class="brand">GLAZELI <span>VIRTUAL COMPANY</span></div><div class="muted">Your creative team, in one little world</div></div>
+<div class="topright"><button class="pill auth-pill" id="authBtn" type="button">👤 Chỉ xem · Đăng nhập</button><span class="pill" id="serverState"><i class="dot"></i>Đang kết nối...</span><span class="pill" id="modePill">DEMO MODE · KHÔNG TỐN API</span></div></header>
+<div class="layout">
+<main class="stage"><div id="scene"></div>
+<div class="scene-title"><b>Glazeli Creative Headquarters</b><small>Văn phòng điều hành · Hanoi, Vietnam</small>
+<div class="legend"><span><i style="background:#d9a7b8"></i>Marketing</span><span><i style="background:#a9c6ae"></i>Product</span><span><i style="background:#e4bd91"></i>Creative</span><span><i style="background:#a9c6d4"></i>Performance</span></div></div>
+<div class="hud" id="taskHud" data-collapsed="false">
+<div class="hud-bar" id="hudBar" role="button" tabindex="0" aria-expanded="true" title="Kéo để di chuyển · Bấm để thu gọn / mở rộng">
+<span class="hud-drag-grip" title="Kéo di chuyển cửa sổ">⋮⋮</span>
+<span class="hud-dot"></span><b class="hud-title">Task Board</b><span class="hud-sum" id="hudSum">Chưa có công việc</span>
+<span class="hud-prog"><i id="hudProg"></i></span>
+<button class="ghost" id="hudResetPos" title="Đặt lại vị trí & kích thước mặc định">⟲</button>
+<button class="ghost" id="hudSound" title="Bật / tắt âm báo khi xong việc">🔔</button><button class="ghost" id="hudToggle" aria-label="Thu gọn / mở rộng">▾</button></div>
+<div class="hud-body" id="hudBody"></div>
+<div class="hud-resizer" id="hudResizer" title="Kéo để phóng to / thu nhỏ"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="chat-bar" id="chatBar" style="display:none"><span class="chat-who" id="chatWho"></span><input id="chatInput" maxlength="90" placeholder="Nhắn nhanh (Enter để nói)..."/><button type="button" id="chatSend">Nói</button></div>
+<div class="hint">Kéo để xoay · Cuộn / chụm để phóng to · Click nhân vật để xem &amp; đổi tên · <a href="/static/characters.html">Character gallery</a></div></main>
+<aside class="side">
+<section class="section"><h3>AI Team · 9 members</h3><div id="agentList"><div class="muted">Đang tải danh sách...</div></div></section>
+<section class="section"><h3>Founder Desk</h3><div class="taskbox">
+<div class="muted" style="margin-bottom:8px">Giao nhiệm vụ cho GLIA. Muốn tạo <b>task riêng</b>, nhập mỗi yêu cầu một dòng và ghi tên agent (<code>MIRA:</code>, <code>LUMI:</code>…) hoặc đánh số <code>1.</code> <code>2.</code>. Nhập chung nếu là một đầu việc cần nhiều agent phối hợp.</div>
+<details class="tpl" id="tplBox"><summary>💡 Task gợi ý <span class="muted" id="tplCount"></span></summary><div id="tplList" class="muted">Đang tải...</div></details>
+<textarea id="request" placeholder="MIRA: Nghiên cứu 3 đối thủ của Glazeli.&#10;LUMI: Đề xuất lịch content 7 ngày."></textarea>
+<div class="muted" id="splitHint" style="margin-top:6px"></div>
+<button id="run">Giao nhiệm vụ ↗</button><div id="taskResult" class="muted" style="margin-top:8px"></div>
+<div class="demo-note" id="demoNote">Kết quả Demo là mô phỏng luồng công việc, không phải câu trả lời AI thật. · Ctrl+Enter để gửi.</div></div></section>
+<section class="section task-board-section"><h3>Task Board · Công việc</h3><div id="taskBoard" class="muted">Đang tải nhiệm vụ...</div></section>
+<section class="section approvals-section"><h3>Hàng chờ duyệt <span class="badge" id="apCount">0</span></h3><div class="muted" style="margin-bottom:6px">Chỉ bạn bấm Duyệt mới cho phép nội dung ra khỏi hệ thống. VERA FAIL thì bị chặn.</div><div id="approvals" class="muted">Không có mục nào.</div></section>
+<section class="section"><h3>Catalog <span class="badge" id="catCount">…</span></h3><details class="tpl" id="catBox"><summary>Xem &amp; xác nhận sản phẩm</summary><div class="muted" style="margin:6px 0">Mặc định mọi mục là <code>needs_verification</code>. LUMI, PIP, ZEN, KINO, VERA chỉ thấy mục <b>verified</b>.</div><div id="catProposals"></div><div id="catList" class="muted">Đang tải…</div></details></section>
+<section class="section"><h3>Recent activity</h3><div id="history" class="muted">Đang tải lịch sử...</div></section>
+</aside></div></div>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><div class="mhero"><img id="mPortrait" alt="" width="84" height="84"><div><div class="muted">AGENT PROFILE</div>
+<div class="mname-row"><h2 id="mName">GLIA</h2><button type="button" class="rename-btn" id="mRenameBtn" title="Đổi tên nhân vật trực tiếp">✎ Đổi tên</button></div>
+<div class="mname-edit" id="mRenameBox" style="display:none"><input type="text" id="mRenameInput" maxlength="24" placeholder="Nhập tên mới..."><button type="button" class="btn-ok" id="mRenameSave">Lưu</button><button type="button" class="close" id="mRenameCancel">Hủy</button></div>
+</div></div><button class="close" id="mClose">Đóng</button></div>
+<p id="mRole"></p><div id="mTags"></div>
+<div id="mPerms" class="perms"></div><div class="profile-grid"><div class="profile-stat"><span class="muted">Trạng thái</span><b id="mState" style="font-size:14px">IDLE</b></div><div class="profile-stat"><span class="muted">Tổng nhiệm vụ</span><b id="mCount">0</b></div></div>
+<p class="muted" id="mCurrent">Chưa có nhiệm vụ đang xử lý.</p><div class="m-actions" id="mActions">
+<div class="m-reacts">
+<button type="button" id="mWaveBtn">👋 Vẫy tay chào</button>
+<button type="button" id="mCheerBtn">✨ Khen giỏi quá</button>
+</div>
+<div class="m-quicktask">
+<input id="mTaskInput" placeholder="Giao nhanh nhiệm vụ cho nhân vật này...">
+<button type="button" id="mTaskSend">Giao việc ↗</button>
+</div>
+</div>
+<h4 style="margin:14px 0 6px">Lịch sử công việc</h4><div id="mHistory" class="muted">Chưa có dữ liệu.</div></div></div>
+<div class="modalback" id="loginModal"><div class="modal" style="max-width:380px">
+<div class="modalhead"><div><div class="muted">GLAZELI STUDIO</div><h2 style="margin:2px 0 0">Đăng nhập nhân vật</h2></div><button class="close" id="loginClose">Đóng</button></div>
+<p class="muted" style="margin:8px 0 12px">Nhập tên nick &amp; mã PIN để điều khiển nhân vật của riêng bạn (bạn bè mặc định PIN <code>1234</code>, chỉ Lỉnh Bao dùng PIN riêng).</p>
+<div class="login-form">
+<label>Tên nick (vd: <code>mira</code>, <code>lumi</code>, <code>kino</code>...)</label>
+<input id="loginUser" placeholder="Nhập username..." autocomplete="username">
+<label>Mã PIN</label>
+<input id="loginPin" type="password" placeholder="Nhập mã PIN..." autocomplete="current-password">
+<div id="loginErr" class="muted" style="color:#b84040;min-height:18px;font-size:12px"></div>
+<div style="display:flex;gap:8px;margin-top:6px">
+<button type="button" id="loginSubmit" style="flex:1">Vào phòng 3D</button>
+<button type="button" class="close" id="loginGuest">Chỉ xem</button>
+</div></div></div></div>
+<script type="module" src="/static/js/app.js?v=311"></script>
+</body></html>

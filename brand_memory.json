@@ -1,0 +1,100 @@
+{
+  "brand": {
+    "name": "Glazeli Ceramics",
+    "category": "Gốm sứ / lifestyle",
+    "channels": [
+      "Shopee",
+      "Lazada",
+      "Instagram",
+      "Threads",
+      "TikTok"
+    ],
+    "instagram": "https://www.instagram.com/glazeli.ceramics",
+    "audience_historical": "Người trẻ khoảng 18–24 tuổi, tập trung tại Hà Nội; nhóm quan tâm decor, đồ gốm và workshop.",
+    "personality": [
+      "playful",
+      "cute",
+      "creative",
+      "aesthetic",
+      "friendly"
+    ],
+    "positioning_note": "Thiết kế gốm có cá tính, kết hợp bán lẻ sản phẩm và trải nghiệm workshop."
+  },
+  "voice": {
+    "language": "Vietnamese",
+    "tone": [
+      "tự nhiên",
+      "thân thiện",
+      "hơi playful",
+      "gần gũi"
+    ],
+    "preferred_phrases": [
+      "mọi người",
+      "nha",
+      "nhé",
+      "rước em về"
+    ],
+    "emoji": "Dùng vừa phải, không nhồi nhét.",
+    "avoid": [
+      "sến",
+      "quá quảng cáo",
+      "hô hào sáo rỗng",
+      "lặp thông tin",
+      "khẳng định quá mức về chất lượng hoặc tồn kho"
+    ],
+    "writing_rules": [
+      "Ưu tiên câu ngắn, dễ đọc và có CTA rõ.",
+      "Không ép mọi nội dung thành video; có thể dùng ảnh tĩnh/carousel.",
+      "Không bắt buộc đăng mỗi ngày nếu chưa có nội dung đủ tốt.",
+      "Không lặp lại thông tin đã có ở phần trước của caption."
+    ]
+  },
+  "visual_identity": {
+    "style": [
+      "playful",
+      "cute",
+      "creative",
+      "aesthetic",
+      "colorful"
+    ],
+    "photo_tone": "Bright, clean, neutral-warm cream whites; sáng rõ, hơi ấm nhẹ nhưng không ám vàng.",
+    "product_preservation": [
+      "Giữ nguyên 100% hình dáng, tỷ lệ, màu sắc thật, artwork, chữ in và chi tiết men của sản phẩm.",
+      "Không tự ý redraw, bóp méo, đổi màu hoặc thay đổi thiết kế sản phẩm.",
+      "Màu xanh của sản phẩm được giữ đúng và có thể vivid nếu đó là màu thật.",
+      "Sản phẩm là chủ thể chính; doodle/sticker chỉ là yếu tố phụ, không che sản phẩm."
+    ],
+    "approved_direction": "Playful minimal doodle stickers rải nhẹ quanh sản phẩm, viền trắng sạch, sparkles vàng nhỏ và motion lines tinh tế.",
+    "background_preferences": [
+      "cream",
+      "neutral warm",
+      "clean"
+    ],
+    "avoid": [
+      "yellow cast toàn ảnh",
+      "filter vàng",
+      "làm lệch màu sản phẩm",
+      "props che khuất sản phẩm"
+    ]
+  },
+  "sales_and_service_policies": [
+    "Hàng có thể là hàng dư xuất khẩu và có một số lỗi nhỏ như xước hoặc chấm đen; cần mô tả trung thực theo từng sản phẩm.",
+    "Số lượng có thể giới hạn; chỉ xác nhận tồn kho khi dữ liệu mới nhất đã được cập nhật.",
+    "Ưu tiên nguyên tắc xác nhận theo thứ tự thanh toán nếu áp dụng cho đợt bán đó.",
+    "Khách có thể nhắn tin/bình luận để xin thêm ảnh hoặc thông tin chi tiết.",
+    "Kênh bán online; không tự hứa có cửa hàng/offline nếu chưa được Founder xác nhận."
+  ],
+  "content_workflow": [
+    "Chụp và gom ảnh theo từng batch hàng.",
+    "Đăng New Drop Announcement để báo batch và thời điểm cập nhật chi tiết.",
+    "Đăng Product Listing riêng cho từng sản phẩm/mẫu.",
+    "Đăng Sales Follow-up để nhắc hàng, trả lời câu hỏi và hỗ trợ chốt đơn.",
+    "Tái sử dụng ảnh cũ bằng carousel, bộ sưu tập theo chủ đề, poll ảnh và gợi ý decor/quà tặng."
+  ],
+  "content_constraints": [
+    "Không tự bịa giá, dung tích, kích thước, tình trạng, số lượng hoặc số lượng tồn.",
+    "Nếu thiếu dữ liệu sản phẩm, phải hỏi hoặc đánh dấu rõ là chưa có thông tin.",
+    "Phân biệt dữ liệu lịch sử với dữ liệu hiện tại.",
+    "Founder duyệt nội dung trước khi đăng."
+  ]
+}

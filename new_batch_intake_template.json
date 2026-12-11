@@ -1,0 +1,21 @@
+{
+  "batch_name": "Đợt hàng mới - điền tên/mã đợt",
+  "received_date": "YYYY-MM-DD hoặc để trống",
+  "supplier_or_source": "Chưa có thông tin thì để trống",
+  "notes": "Ghi chú chung nếu có",
+  "items": [
+    {
+      "product_name": "Tên sản phẩm",
+      "quantity_received": null,
+      "unit": "cái",
+      "unit_cost_vnd": null,
+      "listed_price_vnd": null,
+      "actual_sale_price_vnd": null,
+      "specification": null,
+      "condition": null,
+      "defect_notes": null,
+      "image_refs": [],
+      "notes": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source": "Founder-confirmed correction in conversation",
+  "last_updated": "2026-12-08",
+  "note": "These quantities override the source workbook's grouped row counts for operational reference. Do not infer availability/sale status from quantity alone.",
+  "items": [
+    {
+      "product_name": "Cốc Chips",
+      "confirmed_quantity": 10,
+      "unit": "cái"
+    },
+    {
+      "product_name": "Cốc thùng gỗ One Piece",
+      "confirmed_quantity": 3,
+      "unit": "cái"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "founder": {
+    "username": "linhbao",
+    "pin": "2026",
+    "display_name": "LỈNH BAO",
+    "role": "Founder"
+  },
+  "glia": {
+    "username": "glia",
+    "pin": "nga",
+    "display_name": "Nga bún",
+    "role": "AI Manager"
+  },
+  "mira": {
+    "username": "mira",
+    "pin": "1234",
+    "display_name": "MIRA",
+    "role": "Nghiên cứu"
+  },
+  "kai": {
+    "username": "kai",
+    "pin": "quanluu",
+    "display_name": "KAI",
+    "role": "Catalog"
+  },
+  "lumi": {
+    "username": "lumi",
+    "pin": "manka",
+    "display_name": "Manka",
+    "role": "Kế hoạch"
+  },
+  "pip": {
+    "username": "pip",
+    "pin": "bola",
+    "display_name": "Bô la",
+    "role": "Content"
+  },
+  "zen": {
+    "username": "zen",
+    "pin": "chanh",
+    "display_name": "chanhh.pphm",
+    "role": "CSKH"
+  },
+  "vera": {
+    "username": "vera",
+    "pin": "chau",
+    "display_name": "Chấu",
+    "role": "Kiểm duyệt"
+  },
+  "kino": {
+    "username": "kino",
+    "pin": "naasm",
+    "display_name": "Naasm",
+    "role": "Video"
+  },
+  "nova": {
+    "username": "nova",
+    "pin": "1234",
+    "display_name": "NOVA",
+    "role": "Phân tích"
+  }
+}

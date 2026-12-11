@@ -1,0 +1,251 @@
+{
+  "version": "1.1",
+  "note": "Task gợi ý cho Founder Desk. Bấm một task để điền sẵn; chỉnh [phần trong ngoặc vuông] rồi giao. Mọi nội dung do PIP/ZEN/KINO viết đều tự đi qua VERA rồi vào Hàng chờ duyệt; GLIA: = chạy quy trình cố định theo nội dung.",
+  "groups": [
+    {
+      "id": "catalog",
+      "name": "Catalog & thông số",
+      "icon": "🧾",
+      "tasks": [
+        {
+          "id": "specs_research",
+          "agent": null,
+          "label": "Tìm dung tích/kích thước (MIRA → KAI)",
+          "why": "MIRA tìm kèm nguồn, trích dẫn, độ tin cậy; KAI kiểm schema bằng code; bạn xác nhận ở mục Catalog.",
+          "request": "Tìm dung tích và kích thước của [tên sản phẩm] trên web, mỗi thông số kèm nguồn, đoạn trích và độ tin cậy theo schema. Không điền thông tin an toàn, không copy lời văn/ảnh shop khác."
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "name": "Bán hàng & chăm sóc khách (ZEN → VERA)",
+      "icon": "💬",
+      "tasks": [
+        {
+          "id": "zen_reply",
+          "agent": "zen",
+          "label": "Soạn trả lời tin nhắn khách",
+          "why": "ZEN chỉ dùng dữ liệu verified; VERA kiểm trước khi bạn duyệt.",
+          "request": "Phân loại và soạn trả lời tin nhắn khách sau: \"[dán tin nhắn]\". Nếu khách chốt đơn thì xin tên, SĐT, địa chỉ nhận hàng. Ca custom/khiếu nại/giảm giá/hoàn tiền thì chuyển Founder, không tự hứa."
+        },
+        {
+          "id": "zen_triage",
+          "agent": "zen",
+          "label": "Phân loại nhiều DM/comment",
+          "why": "Xếp hàng ưu tiên: chốt đơn > hỏi thông số > khiếu nại > khác.",
+          "request": "Phân loại các DM/comment sau và đề xuất cách xử lý từng cái: [dán danh sách tin nhắn]"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Dựng video (KINO → VERA)",
+      "icon": "🎬",
+      "tasks": [
+        {
+          "id": "kino_edit",
+          "agent": "kino",
+          "label": "Kịch bản dựng reel 9:16",
+          "why": "Một template cố định; chữ trên video giữ nguyên theo brief PIP.",
+          "request": "Dựng reel 9:16 cho [sản phẩm] từ brief của PIP: [dán brief + chữ hiện trên video] và danh sách ảnh: [tên file ảnh]. Xuất kịch bản dựng JSON theo template cố định; không đổi chữ."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Kiểm duyệt (VERA)",
+      "icon": "✅",
+      "tasks": [
+        {
+          "id": "vera_check",
+          "agent": "vera",
+          "label": "Nhờ VERA kiểm một bản nháp",
+          "why": "Đối chiếu giá/thông số/tên men với catalog verified; VERA chỉ báo lỗi, không sửa.",
+          "request": "Kiểm duyệt bản nháp sau: [dán caption / trả lời khách / chữ trên video]"
+        }
+      ]
+    },
+    {
+      "id": "new_batch",
+      "name": "Ra mắt đợt hàng mới",
+      "icon": "📦",
+      "tasks": [
+        {
+          "id": "batch_review",
+          "agent": "kai",
+          "label": "Rà soát batch mới",
+          "why": "Chặn lỗi thiếu dữ liệu (giá, dung tích, tình trạng, ảnh) trước khi bất kỳ ai viết bài.",
+          "request": "Rà soát batch đang chờ duyệt [tên batch] trong pending_product_batches: liệt kê từng sản phẩm còn thiếu trường nào (giá niêm yết, giá bán, dung tích/kích thước, tình trạng, lỗi nhỏ, ảnh). Không tự điền dữ liệu thiếu; trả về checklist để Founder xác nhận."
+        },
+        {
+          "id": "new_drop",
+          "agent": "lumi",
+          "label": "Kế hoạch New Drop Announcement",
+          "why": "Bước 1 của quy trình nội dung: báo batch và hẹn giờ cập nhật chi tiết.",
+          "request": "Lập kế hoạch New Drop Announcement cho batch [tên batch]: thông điệp chính, kênh đăng (Instagram/Threads/TikTok/Shopee), thời điểm đăng bài thông báo và lịch đăng Product Listing từng mẫu. Chỉ dùng dữ liệu đã xác nhận; đánh dấu rõ phần cần Founder duyệt."
+        },
+        {
+          "id": "new_drop_caption",
+          "agent": "pip",
+          "label": "Caption New Drop (3 phiên bản)",
+          "why": "Có sẵn lựa chọn giọng văn playful, ngắn, CTA rõ.",
+          "request": "Viết 3 phiên bản caption New Drop Announcement cho batch [tên batch] bằng tiếng Việt tự nhiên, thân thiện, hơi playful (dùng 'mọi người', 'nha', 'nhé'). Hook ngắn, CTA xem album/nhắn tin, không lặp thông tin sản phẩm sẽ đăng ở bài riêng, emoji vừa phải."
+        },
+        {
+          "id": "product_listing",
+          "agent": "pip",
+          "label": "Bài Product Listing từng sản phẩm",
+          "why": "Bước 2: mỗi mẫu một bài riêng với đủ trường thông tin thật.",
+          "request": "Viết bài Product Listing cho sản phẩm [tên sản phẩm] theo đúng cấu trúc Content Library: tên/hook, thông tin thực tế, tình trạng và lưu ý (mô tả trung thực lỗi nhỏ nếu có), giá, CTA inbox/comment. Trường nào chưa có dữ liệu thì ghi 'CHƯA CÓ THÔNG TIN', không tự điền."
+        },
+        {
+          "id": "sales_follow_up",
+          "agent": "lumi",
+          "label": "Kế hoạch Sales Follow-up",
+          "why": "Bước 3: nhắc hàng còn lại, trả lời câu hỏi, hỗ trợ chốt đơn.",
+          "request": "Đề xuất kế hoạch Sales Follow-up 7 ngày sau New Drop của batch [tên batch]: nội dung nhắc hàng, định dạng nhẹ (ảnh tĩnh/carousel/poll), cách tái sử dụng ảnh cũ. Không ép đăng mỗi ngày và không khẳng định còn hàng khi chưa có tồn kho mới nhất."
+        }
+      ]
+    },
+    {
+      "id": "product_ops",
+      "name": "Sản phẩm & tồn kho",
+      "icon": "🏺",
+      "tasks": [
+        {
+          "id": "stock_reconcile",
+          "agent": "kai",
+          "label": "Đối soát tồn kho với số Founder xác nhận",
+          "why": "Dữ liệu gốc đếm theo dòng; số đã xác nhận (stock_overrides) mới là số dùng để vận hành.",
+          "request": "Đối soát Product Database với stock_overrides: với mỗi sản phẩm có số lượng Founder đã xác nhận, nêu chênh lệch so với số dòng trong file gốc và các sản phẩm chưa được xác nhận tồn kho. Không suy ra 'còn hàng' hay 'đã bán' chỉ từ số lượng."
+        },
+        {
+          "id": "price_margin",
+          "agent": "kai",
+          "label": "Rà soát giá bán & lợi nhuận",
+          "why": "Phát hiện sản phẩm thiếu giá bán hoặc lợi nhuận ghi sai trong file gốc.",
+          "request": "Rà soát giá vốn, giá niêm yết, giá bán thực tế và lợi nhuận trong Product Database: liệt kê sản phẩm thiếu giá bán, dòng có lợi nhuận không khớp (giá bán − giá vốn), và đề xuất nhóm giá cần Founder xem lại. Không tự đặt giá."
+        },
+        {
+          "id": "slow_movers",
+          "agent": "kai",
+          "label": "Phân nhóm hàng chậm bán",
+          "why": "Gợi ý sản phẩm cần đẩy trước để giảm tồn.",
+          "request": "Phân nhóm sản phẩm theo trạng thái bán (đã bán, còn hàng, chưa ghi nhận trạng thái) theo từng đợt, chỉ ra nhóm cần đẩy bán và dữ liệu còn thiếu để quyết định. Đề xuất cách trưng bày/gom set phù hợp nhưng không bịa số liệu."
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & nội dung",
+      "icon": "📣",
+      "tasks": [
+        {
+          "id": "content_calendar",
+          "agent": "lumi",
+          "label": "Lịch content 7 ngày",
+          "why": "Lịch linh hoạt, ưu tiên chất lượng hơn số lượng.",
+          "request": "Đề xuất lịch content 7 ngày cho Glazeli trên [kênh] với mục tiêu [mục tiêu]. Dùng định dạng nhẹ (ảnh tĩnh, carousel, poll), tái sử dụng ảnh cũ theo chủ đề; không ép mỗi ngày một bài hay video; tránh lặp ý."
+        },
+        {
+          "id": "seasonal",
+          "agent": "lumi",
+          "label": "Bộ sưu tập theo mùa / dịp lễ",
+          "why": "Gom sản phẩm theo dịp quà tặng (Noel, Tết, Valentine, 8/3…).",
+          "request": "Lập kế hoạch Seasonal Collection cho dịp [Noel / Tết / Valentine / 8-3]: chủ đề, tiêu chí chọn sản phẩm từ kho, ý tưởng set quà tặng, mốc thời gian cần chuẩn bị. Không khẳng định còn hàng và không dùng lại giá/thời gian của chiến dịch cũ."
+        },
+        {
+          "id": "workshop",
+          "agent": "lumi",
+          "label": "Kế hoạch truyền thông workshop gốm",
+          "why": "Workshop là nửa còn lại của định vị thương hiệu nhưng chưa có luồng nội dung riêng.",
+          "request": "Đề xuất kế hoạch truyền thông cho buổi workshop gốm [ngày dự kiến]: thông điệp, nội dung trước/trong/sau buổi, cách thu thập ảnh/UGC. Các chi tiết giá, địa điểm, số chỗ do Founder cung cấp — không tự bịa."
+        }
+      ]
+    },
+    {
+      "id": "creative_service",
+      "name": "Sáng tạo & chăm sóc khách",
+      "icon": "🎨",
+      "tasks": [
+        {
+          "id": "photo_brief",
+          "agent": "pip",
+          "label": "Brief chụp ảnh sản phẩm",
+          "why": "Giữ ảnh đồng nhất: sáng, sạch, trắng kem ấm không ám vàng.",
+          "request": "Viết brief chụp ảnh cho [sản phẩm/batch] theo chuẩn Glazeli: nền trắng kem trung tính ấm, giữ đúng hình dáng/màu thật/artwork/chữ in, doodle sticker chỉ là phụ. Liệt kê góc chụp bắt buộc (tổng thể, chi tiết men, lỗi nhỏ nếu có, kích thước) phù hợp đội nhỏ."
+        },
+        {
+          "id": "reply_templates",
+          "agent": "pip",
+          "label": "Bộ mẫu trả lời inbox/comment",
+          "why": "Trả lời nhanh, nhất quán, trung thực về hàng dư xuất khẩu và lỗi nhỏ.",
+          "request": "Soạn bộ mẫu trả lời inbox/comment tiếng Việt cho: hỏi giá, xin thêm ảnh, hỏi lỗi/tình trạng (hàng có thể có xước hoặc chấm đen), hỏi còn hàng không, chốt đơn theo thứ tự thanh toán. Không hứa có cửa hàng offline; chỉ xác nhận tồn kho khi dữ liệu đã cập nhật."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Nghiên cứu thị trường",
+      "icon": "🔎",
+      "tasks": [
+        {
+          "id": "competitors",
+          "agent": "mira",
+          "label": "Quét đối thủ gốm / decor",
+          "why": "Nắm cách đối thủ định giá, định dạng nội dung, khuyến mãi.",
+          "request": "Lập kế hoạch và khung so sánh 3–5 đối thủ gốm handmade/decor tại Việt Nam trên Instagram, TikTok, Shopee: tiêu chí so sánh, nguồn cần kiểm tra. Tách rõ dữ kiện đã xác minh và giả định; không bịa số liệu đối thủ."
+        },
+        {
+          "id": "audience",
+          "agent": "mira",
+          "label": "Insight khách hàng 18–24 Hà Nội",
+          "why": "Nhóm khách lịch sử cần được kiểm chứng lại bằng dữ liệu mới.",
+          "request": "Đề xuất bộ câu hỏi và cách thu thập insight (poll story, hỏi khách qua inbox, review) cho nhóm khách 18–24 tại Hà Nội về sở thích decor/quà tặng/workshop. Nêu giả định cần kiểm chứng; phân biệt dữ liệu lịch sử và hiện tại."
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "Hiệu quả & báo cáo",
+      "icon": "📊",
+      "tasks": [
+        {
+          "id": "weekly_report",
+          "agent": "nova",
+          "label": "Báo cáo hiệu quả tuần",
+          "why": "Chỉ phân tích số liệu thật do Founder nhập; không tạo số giả.",
+          "request": "Phân tích hiệu quả content tuần [từ ngày – đến ngày] từ số liệu sau: [dán reach, impressions, likes/comments/saves/shares, clicks, đơn hàng]. Nêu công thức, tách quan sát / giả thuyết / đề xuất, và chỉ ra bài nên làm lại."
+        },
+        {
+          "id": "kpi_framework",
+          "agent": "nova",
+          "label": "Khung đo lường & bảng nhập số liệu",
+          "why": "Hiện chưa có KPI nào được định nghĩa nên NOVA chưa có gì để phân tích.",
+          "request": "Thiết kế khung đo lường cho Glazeli: KPI cho từng kênh (Instagram, Threads, TikTok, Shopee/Lazada), tần suất ghi số, và mẫu bảng nhập số liệu tối giản cho đội nhỏ. Nêu dữ liệu tối thiểu cần có để so sánh các đợt New Drop."
+        }
+      ]
+    },
+    {
+      "id": "coordination",
+      "name": "Điều phối (nhiều agent)",
+      "icon": "✦",
+      "tasks": [
+        {
+          "id": "founder_brief",
+          "agent": null,
+          "label": "Bản tin tuần cho Founder",
+          "why": "GLIA tổng hợp: tồn kho cần xác nhận, nội dung chờ duyệt, số liệu còn thiếu.",
+          "request": "Tổng hợp bản tin tuần cho Founder: (1) mục đang chờ duyệt, (2) tồn kho/giá cần xác nhận, (3) task lỗi, (4) số liệu còn thiếu."
+        },
+        {
+          "id": "full_launch",
+          "agent": null,
+          "label": "Kế hoạch ra mắt batch trọn gói",
+          "why": "Một yêu cầu phối hợp KAI + LUMI + PIP + NOVA trong cùng một Task ID.",
+          "request": "Ra mắt trọn gói batch [tên batch]: KAI rà dữ liệu verified, LUMI lên brief New Drop → Product Listing → Sales Follow-up, PIP viết caption, VERA kiểm duyệt trước khi vào hàng chờ duyệt."
+        }
+      ]
+    }
+  ]
+}
